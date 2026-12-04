@@ -37,7 +37,9 @@
 /lec_slides/Ran*/
 # 2026 subfolders, delete once files get referenced in qmd files
 /lec_slides/**/2/   
+/lec_slides/2026/03.*
 /lec_slides/2026/DataVisualisation/
+/lec_slides/2026/Da*/GBD*.prn
 /lec_slides/2026/HK/
 /lec_slides/2026/ImpactEvaluation/
 /lec_slides/2026/Maxi*/
@@ -46,6 +48,7 @@
 /lec_slides/**/* *.pdf
 /lec_slides/**/*HK.pdf
 /lec_slides/**/RP/_imag*
+/lec_slides/2026/RP/03/wid/data/wid_extract.csv
 /lec_slides/**/**/*.log
 /lec_slides/**/*.log
 /lec_slides/**/RP/*.log
@@ -55,8 +58,4 @@
 /lec_slides/**/ImpactEvaluation/figure/lineas*/
 /lec_slides/**/ImpactEvaluation/figure/*.zip
 /lec_slides/**/ImpactEvaluation/figure/*.eps
-/lec_slides/2026/02.*
-/lec_slides/2026/03.*
-/lec_slides/2026/Da*/GBD*.prn
 /**/AIOver*
-/lec_slides/2026/RP/03/wid/data/wid_extract.csv

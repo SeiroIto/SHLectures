@@ -1,0 +1,220 @@
+---
+title: "RP09"
+subtitle: |
+  聖心女子大学国際交流学科\
+  2026年秋学期
+author: "アジア経済研究所 伊藤成朗"
+engine: knitr
+execute:
+  echo: false
+  freeze: auto
+format:
+  revealjs:
+    standalone: true
+    embed-resources: true
+    slide-number: true
+    incremental: true
+    width: 1600
+    height: 900
+    preview-links: auto
+    logo: ../../CommonFiles/GrootbergGiraffeHead.jpg
+    footer: <http://seiroito.github.io/SHLectures/lec_slides/2024/RP/RP02.html>
+    css: ../../../assets/style/seiro.css
+    theme: [sky, sky-add.scss]
+    linkcolor: red
+    code-line-numbers: true
+    code-copy: true
+    code-block-border-left: "#31BAE9"
+    toc: true
+    toc-depth: 1
+    template-partials: 
+      - toc-slide.html
+    include-after-body: toc-add.html
+    toc-bg-image: "../../../assets/GrootbergGiraffe3.jpg"
+lightbox: auto
+filters:
+  - ../../../_extensions/tarleb/parse-latex/parse-latex.lua
+  - ../../../_extensions/dialoa/imagify/imagify.lua
+imagify:
+  header-includes: |
+    \usetikzlibrary{calc}
+    \usetikzlibrary{positioning}
+    \usetikzlibrary{math}
+    \usetikzlibrary{decorations.pathmorphing}
+    \usetikzlibrary{shapes}
+    \usetikzlibrary{arrows}
+    \usetikzlibrary{backgrounds}
+    \usetikzlibrary{fit}
+    \usepackage{pgfplots}
+  pdf-engine: lualatex
+include-in-header:
+  - text: |
+      <style>
+       .title {
+        font-size: 2.0em;
+      }
+      </style>
+#### From https://github.com/quarto-dev/quarto-cli/discussions/2951
+#### I am happy with the left-indenting of the section line
+#### Horizontal centering can be challenging (!) in quarto: stupid
+#### https://github.com/quarto-dev/quarto-cli/issues/1231
+#### It turns out an easy solution is :::{style="text-align: center;"}
+  - text: |
+      <style>
+      .center-xy {
+        margin: 0;
+        position: absolute;
+        top: 50%;
+        left: 20%;
+        -ms-transform: translateY(-50%), translateX(-50%);
+        transform: translateY(-50%), translateX(-50%);
+      }
+      .OrangeULine {
+        text-decoration: underline;
+        color: orange;
+      }
+      </style>
+bibliography: ../../../seiro.bib
+resources:
+  - RP09.pdf
+# quarto render RP09.qmd
+---
+
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+ATEは全員の平均効果、ATTは実際に介入を受けた人の平均効果で、実際の研究では、介入を割り当てても受けない人や、割り当てなくても受けてしまう人がいるため、割り当ての効果を「実際に参加した人の増え方」で割り、「割り当てによって初めて参加した人」の効果を求めると学びました。式は難しかったのですが、「割り当ての効果＝参加への効果×参加の結果への効果」という考え方で、少しイメージできました。ただ、割り当てで参加が減る人がいないという前提(単調性)が現実で成り立つのかは、まだ疑問が残りました。
+:::
+</div>
+
+* へそ曲がりが居ないという仮定です
+    * 陸軍の徴兵を免除される($D_{i}=0$)と、もともと考えていなかった海軍に志願する($A_{i}=1$)など
+    * ヴェトナム戦争での米陸軍徴兵はくじ引き
+
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+教育の機会の平等を考えるうえでは、自分の家庭や地域でなじみのある生き方のほかに、どのような道があるのかを知る機会も、誰もが等しく得られるようにすることが大切だと思いました。また、単純かつ勉強不足による質問で大変恐縮なのですが、なぜ北欧を除く他の国は、北欧にならって、高福祉の政策を行わない（行えない）のでしょうか。
+:::
+</div>
+
+* 情報格差はインターネットやAIへのアクセス格差によっても広がっているはずです
+* 体制
+    a) リバタリアン国家libertarian state: 政府極小化
+    a) 中道国家centralist state: リバタリアン+累進的課税+弱者救済
+    a) 福祉国家welfare state: 高率課税+安全網拡大
+* 体制選択は一夜にしてはできません
+    * 企業の生産活動、個人の貯蓄・投資計画は体制の違いに影響を受けるので、徐々に移行するしかありません
+    * 革命を除く
+
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+教育の機会の平等を考えるうえでは、自分の家庭や地域でなじみのある生き方のほかに、どのような道があるのかを知る機会も、誰もが等しく得られるようにすることが大切だと思いました。また、単純かつ勉強不足による質問で大変恐縮なのですが、なぜ北欧を除く他の国は、北欧にならって、高福祉の政策を行わない（行えない）のでしょうか。
+:::
+</div>
+
+* 日本: b.とc.の間
+    * 生活保護、育児休業、学費無料化、医療保険(高齢者向け、高額医療控除)、年金(平成まで)などは福祉国家に近い
+    * 一部自治体では子どもの医療(中央区、港区、...)や保育費用(都)を無料化
+    * 時間をかけて選択的にc.に進みつつある一方、国債残高が多すぎるので、支出額を抑える分野(年金、高齢者向け医療、診療報酬・薬価)もあります
+
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+　授業冒頭で解説していただいた金融教育に関する内容について、今回学んだ自己選抜と実施対象者選抜を金融教育の効果推計に当てはめて考えてみました。任意参加の金融教育であれば、もともと資産形成に関心のある人ほど参加する可能性があります。参加者と不参加者の貯蓄額を単純に比べても、教育の効果なのか、受ける前からあった差なのか区別できません。逆に、経済的に困難な人を優先して実施する場合は実施対象選抜にあたり、対象者は初めから貯蓄が少ない側に偏る可能性があります。この場合、教育を受けた人の方が結果が悪く見えることさえあります。
+
+　また、他の方のリアクションにあった「親ガチャ」の話も興味深かったです。ピアノのレッスンを子どもが受けられるかどうかは、親がその適性に気づき、費用を出せるかにも左右されると思いました。能力が発揮されるかどうか自体家庭環境に左右されるなら、遺伝と環境の影響を切り分けるのは相当難しいのではないでしょうか。
+
+実際の政策では、支援が必要な人を優先したり、希望者を募ったりするのが自然だと思います。しかし、政策の目的に沿って対象者を選ぶこと自体が、効果推計を難しくする要因にもなるのだとわかりました。次回学ぶ回帰式では、こうした複数の要因をどのように考慮して、政策の効果を推計することができるのか気になりました。
+:::
+</div>
+
+* 金融教育について選抜過程を適切に表現していると思います
+
+. . .
+
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+　授業冒頭で解説していただいた金融教育に関する内容について、今回学んだ自己選抜と実施対象者選抜を金融教育の効果推計に当てはめて考えてみました。任意参加の金融教育であれば、もともと資産形成に関心のある人ほど参加する可能性があります。参加者と不参加者の貯蓄額を単純に比べても、教育の効果なのか、受ける前からあった差なのか区別できません。逆に、経済的に困難な人を優先して実施する場合は実施対象選抜にあたり、対象者は初めから貯蓄が少ない側に偏る可能性があります。この場合、教育を受けた人の方が結果が悪く見えることさえあります。
+
+　また、他の方のリアクションにあった「親ガチャ」の話も興味深かったです。ピアノのレッスンを子どもが受けられるかどうかは、親がその適性に気づき、費用を出せるかにも左右されると思いました。能力が発揮されるかどうか自体家庭環境に左右されるなら、遺伝と環境の影響を切り分けるのは相当難しいのではないでしょうか。
+
+実際の政策では、支援が必要な人を優先したり、希望者を募ったりするのが自然だと思います。しかし、政策の目的に沿って対象者を選ぶこと自体が、効果推計を難しくする要因にもなるのだとわかりました。次回学ぶ回帰式では、こうした複数の要因をどのように考慮して、政策の効果を推計することができるのか気になりました。
+:::
+</div>
+
+
+環境$c$を親が遺伝$a$に応じて選ぶと、$a$の係数$\hat{b}_{1}$は過大推計($b_{2}>0, \beta>0$の場合)
+
+$$
+\begin{aligned}
+y
+&=
+b_{1}a+b_{2}c+e　&& [y\text{が$a$、$c$、$e$で決まる構造}]\\
+c
+&=
+\alpha+\beta a+u　&& [\text{親が$a$に応じて$c$を変化させる行動}]\\
+y
+&=
+b_{1}a+b_{2}\left(\alpha+\beta a+u\right)+e&&\\
+&=
+\underbrace{(b_{1}+b_{2}\beta)}_{\hat{b}_{1}}a+b_{2}u+(b_{2}\alpha+e)&& [\hat{b}_{1}>b_{1}]
+\end{aligned}
+$$
+
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+今回の授業では、行動遺伝学の話と学費を無料にした場合の機会平等の話が興味深かったです。教育に関してもそうだと思いますが、行動遺伝学は病理にも言えるものではないかと思います。私の家は癌疾患が多い家系なのですが、かなり酒飲みの割合も高く、そうした環境的な要因、つまり頻繁に飲酒をする慣習があることが一因かもしれないと思いました。
+:::
+</div>
+
+* 病理に適用する試みは素晴らしいです
+    * 一卵性と二卵性の双子(or 同居するご家族で血縁関係のある人とない人)を比べると、癌や循環器系疾患の発症確率を比較 &rArr; ばらつきにおける遺伝の比重
+* 行動遺伝学で前回RPの訂正があります
+    * 遺伝子情報を使わないのは行動遺伝学の古典デザインclassical designです
+    * 行動遺伝学の分子デザインmolecular designは[ポリジェニック・スコアpolygenic score](/09/RILM_PGSEdu_JPE2023.html)などを使います
+    * ただし、学歴などの結果とPSの係数を因果関係として解釈することに、遺伝統計学・人口遺伝学・分子遺伝学や経済学・社会学などから批判があります
+
+::: {style="font-size: 80%;line-height: 1.1;"}
+a) population stratification: geography and allele
+a) genetic nurture: nontransmitted alelle is correlated with outcomes
+a) assortative matching: parents mate by traits, thereby creating a correlation among certain alleles
+:::
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+元になる数値やデータが複数あっても、それは平均値で良いのでしょうか。
+:::
+</div>
+
+* 統計学の目的の一つ
+* データ削減data reduction
+    * 正規分布に従うデータ: 平均、分散の2値で情報ロスなしに母集団の特徴を要約可能
+* 平均値は最も代表的な統計量です
+* 中央値
+    * 百分位数percentiles、分位数quantiles
+        * 第1四分位1st quartile=25 percentile、第2四分位2nd quartile=50 percentile=median, ..., 第1五分位first quintile=20 percentile, ...)
+* mean absolute deviation(各値の平均値からの乖離の絶対値の平均値)
+
+. . .
+
+どの統計量を使うか=何を見たいかに依る
+
+* 平均値だけ見ていると、格差を見落とす可能性があります
+* 格差を気にするなら、中央値や変動係数(標準偏差/平均)なども見るべきでしょう
+
