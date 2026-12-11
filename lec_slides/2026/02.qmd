@@ -1927,6 +1927,7 @@ qs_save(wagepan, "2/wagepan.qs2")
 ```{r read wagepan data}
 library(data.table)
 library(qs2)
+#### setwd("C:/seiro/docs/external/seishin/lec_slides/2026")
 wagepan0 <- qs_read("2/wagepan.qs2")
 ```
 
@@ -1939,7 +1940,8 @@ The [data](https://www.rdocumentation.org/packages/wooldridge/versions/1.4-3/top
 * Let us use years only 1980, 1987.
 
 ```{r trim data, echo = T, eval = T}
-keepvar <- c("nr", "year", "agric", "black", "construc", "exper", "hisp", "poorhlth", 
+keepvar <- c("nr", "year", "agric", "black", "construc", 
+  "exper", "expersq", "hisp", "poorhlth", 
   "hours", "manuf", "educ", "union", "lwage")
 wagepan0 <- wagepan0[, keepvar, with = F]
 wagepan <- wagepan0[year == 1980 | year == 1987, ]
@@ -2659,10 +2661,6 @@ $$
 
 ----
 
-全ての特徴を観察できれば結果の差をすべて説明できる。が、観察できない。
-
-. . . 
-
 実験でなく、**パネル・データが(=DIDができ)ないとき、**どうすれば良いのか?  What can be done if we **do not have panel data**?
 
 . . . 
@@ -2813,7 +2811,7 @@ Reading comprehension
 
 (1)...(6): 6つの推計式
 
-$+/5$ discontinuity sample: カットオフの$\pm$5点以内の標本のみを使った推計
+$+/5$ discontinuity sample: カットオフの$\pm$ 5点以内の標本のみを使った推計
 :::
 ::: {.column width=35%}
 Math
@@ -2916,6 +2914,10 @@ N
 
 ----
 
+35人学級: 2011年に公立小学校1年生にのみ導入
+
+. . .
+
 ::::{.columns}
 ::: {.column width=60%}
 ![ダイアモンド・オンライン2015年2月18日<https://diamond.jp/articles/-/66992>](../CommonFiles/ImpactEvaluation/figure/35ninGakkyu_DiamondOnline.jpg){width="80%"}  
@@ -2930,16 +2932,22 @@ N
 :::
 ::::
 
-::: {.fragment}
-中室牧子さん: 35人学級は、2011年に公立小学校の1年生に対してのみ導入されました。財務省は、2011年以前と以後で、いじめ、暴力行為、不登校の平均値を比べると、いじめや暴力、不登校には大きな変化が見られないので、少人数学級には効果がない。したがって、「40人学級に戻すべき」と主張したのです。
-:::
+:::: {.fragment}
+中室牧子さん: 
 
+::: {style="font-size: 80%;"}
+> 財務省は、2011年以前と以後で、いじめ、暴力行為、不登校の平均値を比べると、いじめや暴力、不登校には大きな変化が見られないので、少人数学級には効果がない。したがって、「40人学級に戻すべき」と主張したのです。
+:::
+::::
 
 ----
 
+35人学級: 2025年までに公立小学校全学年に導入
+
+
 ::::{.columns}
 ::: {.column width=40%}
-![日経新聞2020年12月17日(木)朝刊](../CommonFiles/ImpactEvaluation/figure/Nikkei_35NinClass2020Dec17.jpg){width="80%"}
+![日経新聞2020年12月17日(木)朝刊](../CommonFiles/ImpactEvaluation/figure/Nikkei_35NinClass2020Dec17.jpg){width="70%"}
 :::
 
 ::: {.column width=60%}
@@ -2965,10 +2973,10 @@ N
 -->
 
 
-1. [@LemieuxMilligan2008] In Quebec (but only in Quebec and not in rest of Canada), from 1969 to August 1989, unemployment benefits are increased once reaching the age of 30 for adults with no child ($185&rarr;$507). This should have disincentives to work for age 30 and older. If this is true, at around 30, work outcomes will be reduced. 
-	* Will there be a jump in employment rates at 30 to the below?
-1. [@Lee2008] Being an incumbent can give an additional benefit in the next election. If this is true, at the vote share margin close to zero, an incumbent vs. non-incumbent contrast gives effects of this benefit. Most suitable data comes from the US state gubernatorial elections where there are effectively only two candidates/parties.
-	* Will there be a jump in winning probability at zero vote margin to the above?
+1. [@LemieuxMilligan2008] In Quebec (but only in Quebec and not in rest of Canada), **from 1969 to August 1989, unemployment benefits are increased once reaching the age of 30** for adults with no child ($185&rarr;$507). This should have disincentives to work for age 30 and older. If this is true, at around 30, work outcomes will be reduced. 
+	* Will there be a jump in employment rates **at 30 to the below**?
+1. [@Lee2008] Being **an incumbent can give an additional benefit** in the next election. If this is true, at the vote share margin close to zero, an incumbent vs. non-incumbent contrast gives effects of this benefit. Most suitable data comes from the US state gubernatorial elections where there are effectively only two candidates/parties.
+	* Will there be a jump in winning probability **at zero vote margin to the above**?
 
 ----
 
@@ -3046,7 +3054,32 @@ RDDは局地的な実験と捉えられるため<gray>Because RDD can be conside
 
 . . .
 
-実験と同様、density testはランダム化を達成できたか検定<gray>Just as covariate mean equality tests in an RCT, density test is a test of randomisation</gray>
+実験と同様、density test (McCary test)はランダム化を達成できたか検定<gray>Just as covariate mean equality tests in an RCT, density test is a test of randomisation</gray>
+
+::::::::: {.columns}
+
+::: {.column width="30%"}
+:::: {.fragment}
+Density testの例  
+
+確率密度が境界でジャンプしていないことを視覚で認知できる(検定結果の統計値は-.007、標準誤差が.006)
+:::: 
+:::
+
+::: {.column width="30%"}
+:::: {.fragment}
+![Figure 2, @BoschSchady2019](../CommonFiles/ImpactEvaluation/figure/BoschSchady_DensityTest.jpg){width="70%"}
+:::: 
+:::
+
+::: {.column width="30%"}
+:::: {.fragment}
+* 補助金給付資格あり vs. なし
+* 失業前の給与額: 30歳後 vs. 30歳前
+:::: 
+:::
+:::::::
+
 
 ----
 
@@ -3054,29 +3087,20 @@ RDD	での識別仮定の信頼性チェック
 
 ::: {style="font-size: 95%;line-height: 1.1;"}
 1. Placebo test: 	欠落変数の影響を確認: 政策変化のない点の推計値がゼロを検定
-   * ...棄却(「効果」あり) $\Rightarrow$ <Red>推計した効果に疑問</Red>
+   * ...p value小(「効果あり」) $\Rightarrow$ <Red>推計した効果に疑問</Red>
 1. Density test: 	非越境(local randomisation)の確認 
 	* 越境者が多ければ境界で標本が多くなり、分布に凹凸ができる: forcing variableの分布密度が境界内外で等しい(=帰無仮説: 越境がなく分布の差が境界内外でゼロ)か検定(density test or McCary test)
-	   * ...棄却(凸凹あり) $\Rightarrow$ <Red>越境あり</Red>
+	   * ...p value小(凸凹あり) $\Rightarrow$ <Red>越境あり</Red>
 1. Equality test: 非越境(local randomisation)の確認
 	* 治療確率(propensity scoreという)の差が境界内外でゼロ(=帰無仮説: 越境が完全で治療確率に対し境界が無意味になる)か検定
-	   * ...棄却(確率異なる) $\Rightarrow$ <Blue>境界に意味あり</Blue>
+	   * ...p value小(確率異なる) $\Rightarrow$ <Blue>境界に意味あり</Blue>
 	* 特定の特徴を持つ人たちが越境していないか: その他変数の平均値が境界内外で等しい(=帰無仮説: 越境がなく平均値の差が境界内外でゼロ)か検定
-	   * ...棄却(特徴異なる) $\Rightarrow$ <Red>境界で棲み分けあり...越境</Red>
+	   * ...p value小(特徴異なる) $\Rightarrow$ <Red>境界で棲み分けあり...越境</Red>
 :::
-
----- 
-
-PTは論理的なチェックで傍証。DT, ETはランダム化の検定。
 
 . . .
 
-Density testの例  
-
-![Figure 2, @BoschSchady2019](../CommonFiles/ImpactEvaluation/figure/BoschSchady_DensityTest.jpg)
-
-
-確率密度は境界でジャンプしていないことが視覚的に分かる(検定結果の統計値は-.007、標準誤差が.006)
+PTは論理的なチェックで傍証。DT, ETはランダム化の検定。
 
 
 ----
@@ -3089,10 +3113,11 @@ Density testの例
       * 並べ替え検定permutation test
       * Mean equality test
 1. 自然実験
+   * ランダマイゼーション・テスト (データがあれば)
    * Falsification/Placebo test: 介入があり得ない対象で効果はあるか?
 1. RDD
-   * Density test
-   * Propensity score test
+   * Density test: 越境はあるか
+   * Propensity score test: 境界は治療確率に影響するか
    * Falsification/Placebo test: 介入があり得ない対象で効果はあるか?
 
 ----

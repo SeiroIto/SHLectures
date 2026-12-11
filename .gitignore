@@ -43,7 +43,6 @@
 /lec_slides/2026/HK/
 /lec_slides/2026/ImpactEvaluation/
 /lec_slides/2026/Maxi*/
-/lec_slides/2026/exams/MidTermAnswer*
 /lec_slides/**/[23]*.pdf
 /lec_slides/**/* *.pdf
 /lec_slides/**/*HK.pdf
@@ -53,6 +52,7 @@
 /lec_slides/**/*.log
 /lec_slides/**/RP/*.log
 /lec_slides/**/test*
+/lec_slides/**/exams/submitted
 /lec_slides/**/ImpactEvaluation/figure/bad_graphs/
 /lec_slides/**/ImpactEvaluation/figure/local/
 /lec_slides/**/ImpactEvaluation/figure/lineas*/

@@ -48,3 +48,7 @@ Lecture slides etc. (2024 are placed [here](README2024.md)).
 * Lecture 10 
    * [RP09](https://seiroito.github.io/SHLectures/lec_slides/2026/RP/RP09.html)  
    
+* Lecture 11 
+   * [RP10](https://seiroito.github.io/SHLectures/lec_slides/2026/RP/RP10.html)  
+   * [Mid term answer key](https://seiroito.github.io/SHLectures/lec_slides/2026/exams/MidTermAnswerKey.html)  
+   

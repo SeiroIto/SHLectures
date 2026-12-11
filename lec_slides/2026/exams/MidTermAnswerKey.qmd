@@ -1,0 +1,134 @@
+---
+title: |
+  中間試験
+author: "Seiro Ito"
+date: last-modified
+date-format: "MMMM DD, YYYY, HH:MM ZZ"
+execute:
+  echo: false
+  freeze: auto  # re-render only when source changes
+engine: knitr
+pdf-engine: lualatex
+format:
+  html:
+    standalone: true
+    code-copy: true
+    embed-resources: true
+    toc: true
+    toc-location: left
+    toc-depth: 1
+    grid:
+      margin-width: 350px
+    linkcolor: "green"
+    urlcolor: "#009900"
+    template-partials: 
+      - ../../../assets/style/toc-slide.html
+    include-after-body: ../../../assets/style/toc-add.html
+theme: [sky, ../../../assets/style/sky-add.scss]
+css: [../../../assets/style/my.css]
+filters:
+  - ../../../_extensions/tarleb/parse-latex/parse-latex.lua
+  - ../../../_extensions/seiro/tikzja/tikzja.lua
+  - ../../../assets/filters/ListArrow.lua
+  - ../../../_extensions/schochastics/nutshell/nutshell.lua
+lightbox: auto
+backgroundcolor: "#fffcf2"
+title-block-banner: "#f0f3f5"
+title-block-banner-color: "black"
+doi-title: "doi.org/10.1086/734780"
+callout-appearance: simple
+callout-icon: false
+bibliography: ../../../seiro.bib
+link-citations: true
+reference-location: margin
+citation-location: margin
+---
+
+::: {.callout-important title=""}
+* 論旨が通るように文章を書いてください
+* 字数制限はありません
+    * ただし、字数の少ない方が書き手も読み手も理解しやすいです
+:::
+
+
+# インパクト評価
+
+以下の状況でインパクト評価が可能か、可能であれば、どのような方法を使うかを示してください。
+
+
+## Chat GPT presiding...
+
+![最初に難あり、データをリストしてくれるのは有り難いが、本当に分析に使えるか?](AIAnswers/Chat1-1.jpg){width="30%" .lightbox}
+![](AIAnswers/Chat1-2.jpg){width="30%" .lightbox}
+
+![](AIAnswers/Chat2-1.jpg){width="30%" .lightbox}
+![](AIAnswers/Chat2-2.jpg){width="30%" .lightbox}
+![](AIAnswers/Chat2-3.jpg){width="30%" .lightbox}
+
+![](AIAnswers/Chat3-1.jpg){width="30%" .lightbox}
+![](AIAnswers/Chat3-2.jpg){width="30%" .lightbox}
+![](AIAnswers/Chat3-3.jpg){width="30%" .lightbox}
+
+
+(@) 自民党+維新の会の与党が202Y年M月に食料品消費税を1%に下げました。消費税が10%なので割高に見えるレストラン業界への影響が懸念されます。消費税減税のレストラン売り上げへの効果を考えたいと思います。
+    a) インパクト評価は可能でしょうか、可否とその理由を示してください
+        i) 可能、マクロ経済モデルを使って効果をシミュレートできるため
+        i) 不可能、食料品消費税減税は全国一律で導入されて統御群がないため
+    a) 可能な場合、どのようなデータ(「XXデータのYY項目」、統計名と項目名も具体的に示せば説得力が増します)、どのような方法を使うか具体的に示してください
+        i) 全国のレストラン売り上げ額もしくは家計調査の外食支出額、マクロ経済モデル
+    a) その方法で得た推計値の信頼性を議論してください
+        i) 推計値の信頼性は、マクロ経済モデルがどれだけ現実的かによって決まる。現実をある程度表現できないモデルであれば、推計結果の信頼性も低い。
+
+
+(@) 東京都中央区が生活応援のための買い物券を2026年8月に5000円分配布しました。買い物券は区内の小売店でのみ利用できます。小売店への売り上げへの効果を議論してください。
+    a) インパクト評価は可能でしょうか、可否とその理由を示してください
+         * 可能、買い物券を配布しなかった千代田区などの近隣区を統御群として比較できるため
+    a) 可能な場合、どのようなデータ(「XXデータのYY項目」、統計名と項目名も具体的に示せば説得力が増します)、どのような方法を使うか具体的に示してください
+         * [家計調査データ](https://www.stat.go.jp/data/kakei/index.htm)の小売り支出
+         * [経済構造基本調査](https://www.meti.go.jp/statistics/tyo/kkj/index.html)
+         
+         ただし、公開情報では都道府県合計までしか内訳を細かくできないので、個票が必要
+    a) その方法で得た推計値の信頼性を議論してください
+         * 近隣区での小売り支出傾向は似通っているため、中央区のcounterfactualとして適切である。このため、配布前後のデータでdifference-in-differences (DID)を用いて効果を推計すれば、common trendがあると想定できるため、その結果の信頼度は高い。
+    a) 効果の大きさを予想し、その根拠を述べてください
+        * 効果はほぼゼロと考えられる
+        * 買い物券は家計の支出予算を5000円増やすが、一回きりの増加なので、家計は支出行動を変えずに手元で増えた5000円を貯蓄すると考えられるため
+        * 家計は支出(月額)を生涯平均賃金(月額)に一致させると考える仮説はpermanent income hypothesisといい、データを使った実証研究で支持されています
+
+
+(@) 子どもが胎内にいるときに、精神的、経済的なショックを受けた場合、子どもの健康への長期的な影響が懸念されます。北欧諸国では、個人IDによってさまざまなデータを結びつけることができるため、すべての国民について家族構成、家族の死亡時期、自身や家族の医療保険利用実績を知ることができます。こうした国で、子どもの健康への長期的な影響を考えたいと思います。
+    a) インパクト評価は可能でしょうか、可否とその理由を示してください
+         * 可能
+         * 妊娠中に親族死亡 vs. 出産後に親族死亡 &rArr; 出産後の影響を除去
+         * ただし、家庭ごとの違いは制御できない
+         * 兄弟姉妹間の疾患発生率差を比較すると、家庭固定効果を制御可能
+    a) 可能な場合、どのようなデータ(「XXデータのYY項目」、統計名と項目名も具体的に示せば説得力が増します)、どのような方法を使うか具体的に示してください
+    
+        スウェーデン
+
+         * Birth Registry
+         * Inpatient Records
+         * Prescription Drug Registry
+    a) その方法で得た推計値の信頼性を議論してください
+         * 死亡が事故などの偶発的なものであれば、自然実験と見なせるため、信頼性が高い
+         * 両群の特徴が近似しているかpermutation testで検定して信頼性を確認可能
+
+# データ作業
+
+Rで`wooldridge`パッケージを使い、wagepanデータで勤続5年以上の人間の賃金(対数)`lwage`をY軸、教育年数`educ`をX軸にして散布図を描いてください。図を描くパッケージは`ggplot2`がお薦めですが、どのパッケージ・方法を用いても構いません。
+
+
+```{.terminal}
+install.packages("wooldridge", repos = "http://cran.us.r-project.org")
+library(wooldridge)
+data("wagepan")
+```
+
+```{.terminal}
+data("wagepan")
+wagepan <- data.table(wagepan)
+ggplot(data = wagepan, aes(x=educ, y=lwage)) +
+  geom_point()
+```
+
+

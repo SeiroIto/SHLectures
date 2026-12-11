@@ -1,0 +1,234 @@
+---
+title: "RP10"
+subtitle: |
+  聖心女子大学国際交流学科\
+  2026年秋学期
+author: "アジア経済研究所 伊藤成朗"
+engine: knitr
+execute:
+  echo: false
+  freeze: auto
+format:
+  revealjs:
+    standalone: true
+    embed-resources: true
+    slide-number: true
+    incremental: true
+    width: 1600
+    height: 900
+    preview-links: auto
+    logo: ../../CommonFiles/GrootbergGiraffeHead.jpg
+    footer: <http://seiroito.github.io/SHLectures/lec_slides/2024/RP/RP02.html>
+    css: ../../../assets/style/seiro.css
+    theme: [sky, sky-add.scss]
+    linkcolor: red
+    code-line-numbers: true
+    code-copy: true
+    code-block-border-left: "#31BAE9"
+    toc: true
+    toc-depth: 1
+    template-partials: 
+      - toc-slide.html
+    include-after-body: toc-add.html
+    toc-bg-image: "../../../assets/GrootbergGiraffe3.jpg"
+lightbox: auto
+filters:
+  - ../../../_extensions/tarleb/parse-latex/parse-latex.lua
+  - ../../../_extensions/dialoa/imagify/imagify.lua
+imagify:
+  header-includes: |
+    \usetikzlibrary{calc}
+    \usetikzlibrary{positioning}
+    \usetikzlibrary{math}
+    \usetikzlibrary{decorations.pathmorphing}
+    \usetikzlibrary{shapes}
+    \usetikzlibrary{arrows}
+    \usetikzlibrary{backgrounds}
+    \usetikzlibrary{fit}
+    \usepackage{pgfplots}
+  pdf-engine: lualatex
+include-in-header:
+  - text: |
+      <style>
+       .title {
+        font-size: 2.0em;
+      }
+      </style>
+#### From https://github.com/quarto-dev/quarto-cli/discussions/2951
+#### I am happy with the left-indenting of the section line
+#### Horizontal centering can be challenging (!) in quarto: stupid
+#### https://github.com/quarto-dev/quarto-cli/issues/1231
+#### It turns out an easy solution is :::{style="text-align: center;"}
+  - text: |
+      <style>
+      .center-xy {
+        margin: 0;
+        position: absolute;
+        top: 50%;
+        left: 20%;
+        -ms-transform: translateY(-50%), translateX(-50%);
+        transform: translateY(-50%), translateX(-50%);
+      }
+      .OrangeULine {
+        text-decoration: underline;
+        color: orange;
+      }
+      </style>
+bibliography: ../../../seiro.bib
+resources:
+  - RP10.pdf
+# quarto render RP10.qmd
+---
+
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+オランダ飢餓の冬で、アムステルダム生まれ、女性のみとおっしゃっていたと思うのですが、飢餓の冬を体内で過ごした女の子の胎児が循環器疾患を患う傾向があるという理解であってますか？
+:::
+</div>
+
+* バーカー仮説(胎内栄養欠乏 &rArr; 成人期の循環器系疾患)は性別は関係なく提唱されています
+    * 精神疾患への影響も指摘されています
+* 飢餓の冬にアムステルダムの一病院で生まれた女性=「母親」、その子ども=「子ども」
+* @Lumey1997 は胎内栄養欠乏が「子ども」の**周産期死亡率**に与える影響を検討しました
+* 飢餓の冬にアムステルダムの一病院で生まれた女性を起点にして情報収集したため、主たる回答者は女の胎児(「母親」)のみ、その胎児(「子ども」)の性別は問わないデータです
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+医療費などの福祉が無料になるとどうなるか、という話を聞いた時に現に日本で出産するのが安いからという理由で海外の人が出産のために日本に来ている現実がありしっかりと影響が出てしまっているなと思った。
+:::
+</div>
+
+* 国内居住者でなければ、保険適用されないと思います
+* それでも来日して出産するのであれば、自由診療(実費)でも「安い」のでしょう
+    * 有名産科病院ではホテルのようなサービスと美味しい食事が人気です(医療の質も高い)
+* 人口減で出産できる産婦人科病院が地方で減少しているので、地方に来てくれると人口減少ペースを緩やかにする一助になりそうです
+    * メディカル・ツーリズムであれば、現状の利用者は富裕層だけなので、都心にしか来ないでしょう
+    * 富裕層以外を対象としたメディカル・ツーリズムであれば...
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+化粧品などの話で普段から化粧をするような高校生としない高校生はスキンケアなども違うのだから肌の土台が違くてという話もたしかにな、と思ったし、女性より男性の方がスキンケアの効果が出やすいのは初歩的なものをやっていない人が多いからという話を思い出しました。
+:::
+</div>
+
+* 男性: 限界生産力逓減の法則
+    * 「法則」=仮定です
+* 高校生: 水準 vs. 変化分
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+労働組合への加入が賃金に与える効果の例では、加入するグループとしないグループのもともとの差と、時間の経過による変化を式の中で表していました。各項を一つずつ追うと、加入したグループの追加な変化を捉える交差の係数が、これまで計算していたDIDに対応することがわかりました。
+:::
+</div>
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+教育年数や就業経験年数などを考慮するミンサー稼得関数から、学歴や経験といった複数の要因によって決まるということを学びました。また、政策などが人々に与えた影響を単純な比較よりも正確に推定できるDIDというのも印象に残りました。
+:::
+</div>
+
+
+$$
+y_{i,t}=a_{0}+a_{1}D_{i}+a_{2}after_{t+1}+a_{3}D_{i}*after_{t+1}+e_{i,t}
+$$
+
+::: {style="font-size: 85%;"}
+
+* $a_{0}$: 「切片」=基準($D_{i}=0, after=0$、controlの$t$年)グループ平均値reference group mean
+    * **通常**の回帰式で使う最小自乗法ordinary least squares (OLS)では、定数項$a_{0}$が全員の$y_{i,t}$平均値$\bar{y}$になるように計算します
+    * **$a_{1}D_{i}$=治療群平均値の項を右辺に加える** &rArr; $a_{0}$は(治療群を除く)統御群平均値
+    * **$a_{2}after_{t+1}$も右辺に加える** &rArr; $a_{0}$は(治療群と$t+1$年を除く)$t$年の統御群平均値
+* $a_{2}$: $after=1$グループ($t+1$年)平均値の乖離deviation of this group's mean from ref group mean
+    * 右辺が$a_{0}+a_{1}D_{i}+a_{2}after_{t+1}+e_{i,t}$だけ &rArr; $a_{2}$は$t+1$年の全群平均値
+    * **右辺に$D_{i}*after_{t+1}$(治療群×$t+1$年のダミー)を加える** &rArr; $a_{2}$は$t+1$年の統御群平均値
+:::
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+賃金の上昇には組合への加入以外にも教育年数や就業年数などが関わるため、これらの要因も回帰式に加えて効果を推計することを字びました。ただ、変数を加えれば因果関係が確かめられるわけではなく、DIDには共通トレンドの仮定が必要なため、政策の効果を示す分析を見るときは、係数の大きさや符号に加え、どの集団を比べ、どのような仮定のもとで得られた結果なのかも確認したいです。
+:::
+</div>
+
+* DIDはデータさえあればお手軽なので、お手軽に実施してお手軽に結論を出しがちです
+    * AIにやらせたらお手軽にしか実施しないでしょう
+* 共通トレンド、honest DID, placebo test、doubly robust、staggered timing、clustering
+* 解釈の妥当性
+    * Potential confounders交絡要因: 別の要因が治療群や統御群に影響していないか
+    * 結果指標は何を表しているか: 定義、作成方法、対象範囲
+    * 制度、政策、地域、統計の文脈知識が問われる
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+今回の授業で特に印象に残ったのは、教育や福祉の機会の平等だけでなく、行動遺伝学や統計的な手法を用いて、人間の行動や社会の仕組みを分析できるという点である。特に、遺伝子情報を用いて学業や健康などとの関連を調べるポリジェニック・スコアに興味を持った。一方で、遺伝的な要因と学歴などの結果を単純に結びつけることには批判もあると知り、人間の能力や行動は遺伝だけでなく、家庭環境や教育、周囲の社会的な条件など、さまざまな要因が関係しているのだと感じた。また、教育や福祉の機会を平等にすることも、個人の努力だけでは埋められない格差をなくすために重要だと思った。今回の授業を通して、データや科学的な分析を活用しながらも、その結果を一面的に捉えず、社会的な背景も含めて考えることが大切だと感じた。
+:::
+</div>
+
+* Polygenic score&rarr;designer baby
+
+. . .
+
+> Touted by Nucleus Genomics’ CEO Kian Sadeghi, the $5,999 service, dubbed “Nucleus Embryo,” promised optimization of traits like heart disease and cancer resistance, as well as intelligence, longevity, body mass index, baldness, eye color, hair color and left-handedness. It also promised to weed out what makes someone an alcoholic. 
+> [**Scientific American**](https://www.scientificamerican.com/article/why-genetically-optimizing-embryos-is-misleading-unethical-and-not-even/)
+
+
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+今回の授業で特に印象に残ったのは、教育や福祉の機会の平等だけでなく、行動遺伝学や統計的な手法を用いて、人間の行動や社会の仕組みを分析できるという点である。特に、遺伝子情報を用いて学業や健康などとの関連を調べるポリジェニック・スコアに興味を持った。一方で、遺伝的な要因と学歴などの結果を単純に結びつけることには批判もあると知り、人間の能力や行動は遺伝だけでなく、家庭環境や教育、周囲の社会的な条件など、さまざまな要因が関係しているのだと感じた。また、教育や福祉の機会を平等にすることも、個人の努力だけでは埋められない格差をなくすために重要だと思った。今回の授業を通して、データや科学的な分析を活用しながらも、その結果を一面的に捉えず、社会的な背景も含めて考えることが大切だと感じた。
+:::
+</div>
+
+* Polygenic score&rarr;designer baby
+* 現状: 
+    * Monogenic diseases(単一の遺伝子異常による疾患)への選抜は合意がありそう
+    * Polygenic diseases/symptoms: 説明力が低い
+* BMI、IQ: 因果関係か相関関係かを無視
+* Nucleus Genomics社は[詐欺商法](https://www.bmj.com/content/bmj/395/bmj-2026-101630.full.pdf)に近いようです
+* 仮に遺伝子情報を元に赤ちゃんを選べると、何が起きるでしょうか
+    * Economist: [In praise of designer-ish babies](https://www.economist.com/leaders/2026/08/13/in-praise-of-designer-ish-babies)&larr;こういう記事を書く記者が減るかも
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+今回の授業で特に印象に残ったのは、教育や福祉の機会の平等だけでなく、行動遺伝学や統計的な手法を用いて、人間の行動や社会の仕組みを分析できるという点である。特に、遺伝子情報を用いて学業や健康などとの関連を調べるポリジェニック・スコアに興味を持った。一方で、遺伝的な要因と学歴などの結果を単純に結びつけることには批判もあると知り、人間の能力や行動は遺伝だけでなく、家庭環境や教育、周囲の社会的な条件など、さまざまな要因が関係しているのだと感じた。また、教育や福祉の機会を平等にすることも、個人の努力だけでは埋められない格差をなくすために重要だと思った。今回の授業を通して、データや科学的な分析を活用しながらも、その結果を一面的に捉えず、社会的な背景も含めて考えることが大切だと感じた。
+:::
+</div>
+
+* Polygenic score&rarr;designer baby
+* 倫理: Eugenics優生学
+    * 連邦最高裁で違法判決[Buck vs Bell](https://www.lva.virginia.gov/collections/educator-resources/dbva/items/show/227)
+    * [旧優生保護法(1948-1996年)での不妊手術](https://www.nichibenren.or.jp/document/civil_liberties/year/2022/2022_3.html)([強制14,611件、保護義務者同意1,909件](https://www.iwanami.co.jp/kagaku/jiji97102.html))
+* 社会経済: 
+    * PSの相関データは白人サンプルが多い &rArr; 非白人の外れ確率&uarr; &rArr; 人種間格差&uarr;
+    * 技術へのアクセスは高所得者層から &rArr; 生まれる前からの格差&uarr;
+    * 性別による選択 &rArr; 未婚男性&uarr;、急速な少子高齢化(インド、中国)
+* 人口遺伝学
+    * 全人類が180cm以上、IQ120以上になったら?
+
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+With-without,Before-after,DIDという三つの比較方法があることを学びました。オランダ飢餓の冬の推計では、戦争による影響が混ざることを防ぐために、アムステルダムと戦況が似ている他地域の死亡率変化を比較するというDIDの方法を利用できることが分かりました。一見比較が難しい内容も、**処置がなかった場合に似た動きをする対象を見つける**力次第で、可能になる推計の幅が広がると感じました。
+:::
+</div>
+
+* 平易な日本語で簡潔に要点をまとめています
+* 比較対象を安易に選ぶと、たいていの場合、強い仮定を暗黙裏に想定することになります
+
+----
