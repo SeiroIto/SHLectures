@@ -1,0 +1,25 @@
+/* CLAUDE late: 2026-12-01 styles for the LATE slides (section.late) */
+.reveal section.late h2 { text-transform: none; font-size: 1.3em; }
+.reveal section.late span.math.inline { font-size: 100%; }
+.wald { position: relative; width: 100%; margin: 0 auto; }
+.wald svg { width: 100%; height: auto; display: block; }
+.wald .lab { position: absolute; transform: translateY(-85%);
+             white-space: nowrap; line-height: 1; font-size: 0.55em; }
+.wald .tiny { font-size: 0.40em; }
+.wald .fragment { transition: opacity 0.2s; }
+.waldlist { font-size: 0.70em; }
+.waldlist ul ul, .waldlist .sub ul { font-size: 0.85em; }
+.waldlist .sub ul { margin-left: 2.2em; list-style-type: circle; }
+.tabtext { font-size: 0.72em; }
+.reveal section.late table { font-size: 0.80em; }
+.mono { font-size: 0.80em; }
+.reveal section.late div.cell-output-display, .reveal section.late div.cell { overflow: visible !important; }
+.reveal section.late mjx-container[display="true"] { overflow: visible !important; }
+.rotv { writing-mode: vertical-rl; text-orientation: sideways; transform: rotate(180deg); white-space: nowrap; }
+.numex table td, .numex table th { border: none !important; }
+.numex th[data-row="-1"][data-col="4"] { --border-bottom: 0 !important; }
+.reveal .rserif, .reveal .rserif i { font-family: "Times New Roman", "Latin Modern Roman", serif !important; font-size: 1.1em; }
+.reveal .rserif i { font-style: italic !important; }
+.rot { display: inline-block; transform: rotate(-90deg); white-space: nowrap; }
+.rosen table { font-size: 0.62em; }
+.reveal section.late figcaption, .reveal section.late caption { font-size: 0.55em; }

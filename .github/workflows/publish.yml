@@ -42,6 +42,12 @@ jobs:
         with:
           r-version: '4.4.1'
 
+      - name: Install TinyTeX
+        uses: r-lib/actions/setup-tinytex@v2
+
+      - name: Install Japanese font
+        run: sudo apt-get install -y fonts-noto-cjk
+
       - name: Install R Dependencies
         uses: r-lib/actions/setup-r-dependencies@v2
         with:
@@ -66,6 +72,10 @@ jobs:
             any::remotes
             any::dplyr
             any::tidyr
+            any::tinytable
+            any::magick
+            any::pdftools
+            any::tinytex
 
       # Deletes the posts directory only in the temporary GitHub Actions runner workspace.
       # If the workflow later fails:

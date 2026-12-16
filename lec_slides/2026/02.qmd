@@ -498,7 +498,8 @@ With-without(例: @sec-ba1)
 
 ```{r tikz preamble, include = FALSE}
 options(tinytex.engine = "xelatex")
-knitr::opts_chunk$set(engine.opts = list(extra.preamble = c("\\usepackage{xeCJK}", "\\setCJKmainfont{Yu Gothic}", readLines("2/tikz_preamble.tex"), readLines("2/tikz_colours.tex"))))
+cjk <- if (Sys.getenv("CI") == "true") "Noto Sans CJK JP" else "Yu Gothic"   #### CLAUDE com: 2026-12-17 Yu Gothic absent on GitHub
+knitr::opts_chunk$set(engine.opts = list(extra.preamble = c("\\usepackage{xeCJK}", paste0("\\setCJKmainfont{", cjk, "}"),readLines("2/tikz_preamble.tex"), readLines("2/tikz_colours.tex"))))
 ```
 
 {{< include 2/SelfSelection.qmd >}}

@@ -1,0 +1,21 @@
+\usetikzlibrary{arrows,calc,intersections,backgrounds}
+\usepackage{amssymb}
+\usepackage{array}
+\newcommand{\E}{\mathbb{E}}
+\def\xlow{3.83}
+\def\xadd{1.87}
+\def\xpivot{3.2}
+\def\xpivothalf{1.6}
+\def\xpivothalftwo{5.6}
+\def\xright2{4.5}
+\def\rectwidth{1.5}
+\def\beforeline{(0, 3) to [out=20, in=-170] (8, \xright2) }
+\def\afterline{(0, 3)  to [out=45, in=-170] (8, 7.5)}
+\def\beforelinefirsthalf{(0, 3) to [out=20, in=-172] (\xpivot, \xlow)}
+\def\beforelinesecondhalf{(\xpivot, \xlow) to [out=10, in=-170] (8, 4.5)}
+\def\afterlinefirsthalf{(0, 3) to [out=45, in=-145] (\xpivot, \xlow + \xadd)}
+\def\afterlinesecondhalf{(\xpivot, \xlow+\xadd) to [out=32, in=-170] (8, 7.5)}
+\tikzstyle{line} = [draw, very thick, color=black, -latex']
+\tikzstyle{shadingcosts} = [left color=gray!90, right color=gray!80, opacity = .3]
+\tikzstyle{toprow} = [top color = gray!20, bottom color = gray!50, thick]
+\tikzstyle{maintable} = [top color = blue!1, bottom color = blue!20, draw = white]

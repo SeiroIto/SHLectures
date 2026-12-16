@@ -1,0 +1,20 @@
+```{r GUK randomisation tinytable}
+#| echo: false
+#### Baseline balance (permutation tests), from the LaTeX table in 02.qmd:740-762
+bal <- data.frame(
+  variables       = c("HeadLiteracy", "HeadAge", "HHsize", "FloodInRd1", "HAssetAmount",
+                      "PAssetAmount", "LivestockValue", "NumCows", "NetValue", "n"),
+  NonTradArm      = c("0.116", "38.023", "4.188", "0.508", "782", "1114", "5951", "0.266", "7675", "580"),
+  TradArm         = c("0.100", "38.536", "4.128", "0.464", "690", "1083", "5184", "0.237", "6604", "180"),
+  "p-value.mid"   = c("0.545", "0.550", "0.629", "0.285", "0.085", "0.823", "0.328", "0.472", "0.334", "(rate: 0.237)"),
+  check.names = FALSE)
+balt <- tinytable::tt(bal, theme = "striped", width = 0.5,
+  notes = list(
+    "Source: Estimated with GUK administrative and survey data.",
+    "Notes: 1. R's package coin is used for baseline group mean covariates to conduct approximate permutation tests.",
+    "2. Number of repetition is set to 100000. Step-down method is used to adjust for multiple testing of a multi-factor grouping variable. 40 are lost to flood before arm assignment."))
+balt <- tinytable::style_tt(balt, i = 0, background = "#ADD8E6")
+balt <- tinytable::style_tt(balt, j = 2:4, align = "r")
+balt <- tinytable::style_tt(balt, i = 0, align = "c")
+balt
+```
