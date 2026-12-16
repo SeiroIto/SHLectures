@@ -698,7 +698,9 @@ library(ggrepel)
 
 #### 1. Fetch Data
 #### Note: WDI PPP data typically starts in 1990 despite requesting 1960
-raw_data <- WDI(indicator = "NY.GDP.PCAP.PP.KD", start = 1960, end = 2023, extra = TRUE)
+# raw_data <- WDI(indicator = "NY.GDP.PCAP.PP.KD", start = 1960, end = 2023, extra = TRUE)
+#### CLAUDE com: 2026-12-17 local copy of the WDI download; API fails on GitHub
+raw_data <- qs2::qs_read("1/data/wdi_gdppcppp_1960_2023.qs2")
 
 #### 2. Data Cleaning
 clean_data <- raw_data[raw_data$region != "Aggregates", ]
@@ -820,12 +822,14 @@ library(ggrepel)
 #### 1. Fetch Data
 #### NY.GDP.PCAP.PP.KD: GDP per capita, PPP (constant 2021 international $)
 #### SP.POP.TOTL: Total Population
-raw_data <- WDI(
-  indicator = c("income" = "NY.GDP.PCAP.PP.KD", "pop" = "SP.POP.TOTL"), 
-  start = 1960, 
-  end = 2023, 
-  extra = TRUE
-)
+# raw_data <- WDI(
+#   indicator = c("income" = "NY.GDP.PCAP.PP.KD", "pop" = "SP.POP.TOTL"), 
+#   start = 1960, 
+#   end = 2023, 
+#   extra = TRUE
+# )
+#### CLAUDE com: 2026-12-17 local copy of the WDI download; API fails on GitHub
+raw_data <- qs2::qs_read("1/data/wdi_gdppcppp_pop_1960_2023.qs2")
 
 #### 2. Data Cleaning (No Pipes)
 #### Select only essential columns to avoid "duplicate column" errors later
@@ -989,12 +993,14 @@ library(ggrepel)
 #### 1. Fetch Data
 #### NY.GDP.PCAP.KD: GDP per capita (constant 2015 US$) - available from 1960
 #### SP.POP.TOTL: Population, total
-raw_data <- WDI(
-  indicator = c("income" = "NY.GDP.PCAP.KD", "pop" = "SP.POP.TOTL"), 
-  start = 1960, 
-  end = 2023, 
-  extra = TRUE
-)
+# raw_data <- WDI(
+#   indicator = c("income" = "NY.GDP.PCAP.KD", "pop" = "SP.POP.TOTL"), 
+#   start = 1960, 
+#   end = 2023, 
+#   extra = TRUE
+# )
+#### CLAUDE com: 2026-12-17 local copy of the WDI download; API fails on GitHub
+raw_data <- qs2::qs_read("1/data/wdi_gdppc_pop_1960_2023.qs2")
 
 #### 2. Data Cleaning (No Pipes)
 #### Select only needed columns to prevent duplicate column errors in merge
@@ -1128,12 +1134,14 @@ library(ggrepel)
 #### 1. Fetch Data
 #### NY.GDP.PCAP.KD: GDP per capita (constant 2015 US$)
 #### SP.POP.TOTL: Population, total
-raw_data <- WDI(
-  indicator = c("income" = "NY.GDP.PCAP.KD", "pop" = "SP.POP.TOTL"), 
-  start = 1960, 
-  end = 2023, 
-  extra = TRUE
-)
+# raw_data <- WDI(
+#   indicator = c("income" = "NY.GDP.PCAP.KD", "pop" = "SP.POP.TOTL"), 
+#   start = 1960, 
+#   end = 2023, 
+#   extra = TRUE
+# )
+#### CLAUDE com: 2026-12-17 local copy of the WDI download; API fails on GitHub
+raw_data <- qs2::qs_read("1/data/wdi_gdppc_pop_1960_2023.qs2")
 
 #### 2. Data Cleaning (No Pipes)
 #### Select essential columns to avoid "duplicate column" errors during merges
@@ -1286,12 +1294,14 @@ library(patchwork)
 #### SP.POP.TOTL = pop. Alias "gdppc" (not "income"): extra=TRUE adds a
 #### CHARACTER income-GROUP column literally named "income" that clobbers a
 #### same-named numeric alias (see CLAUDE_CHANGES.md .scratch/escape_income.qmd bug).
-raw_data <- WDI(
-  indicator = c("gdppc" = "NY.GDP.PCAP.KD", "pop" = "SP.POP.TOTL"),
-  start = 1960, end = 2023, extra = TRUE
-)
-raw_data <- raw_data[, setdiff(names(raw_data), "income")]
-names(raw_data)[names(raw_data) == "gdppc"] <- "income"
+# raw_data <- WDI(
+#   indicator = c("gdppc" = "NY.GDP.PCAP.KD", "pop" = "SP.POP.TOTL"),
+#   start = 1960, end = 2023, extra = TRUE
+# )
+# raw_data <- raw_data[, setdiff(names(raw_data), "income")]
+# names(raw_data)[names(raw_data) == "gdppc"] <- "income"
+#### CLAUDE com: 2026-12-17 saved copy is already renamed (1293-1294 applied)
+raw_data <- qs2::qs_read("1/data/wdi_gdppc2_pop_1960_2023.qs2")
 
 #### 2. Clean (no pipes): drop aggregates, keep needed cols, drop NA income
 clean_data <- raw_data[raw_data$region != "Aggregates", c("country", "year", "income", "pop")]
@@ -1353,7 +1363,7 @@ label_data1 <- merge(ly, plot_data1, by = c("country", "year"))
 p_fig1 <- ggplot(plot_data1, aes(x = year, y = income, color = country, group = country))
 p_fig1 <- p_fig1 + geom_hline(yintercept = high_cut, linetype = "dashed", color = "gray40")
 p_fig1 <- p_fig1 + geom_line(aes(linewidth = (country == "Japan")), alpha = 0.7)
-p_fig1 <- p_fig1 + geom_text_repel(
+p_fig1 <- p_fig1 + geom_text_repel(seed = 1,   #### CLAUDE frg: 2026-12-17 fixed label layout
     data = label_data1, aes(label = country), size = 3,
     nudge_x = 2, direction = "y", hjust = 0,
     segment.size = 0.2, segment.alpha = 0.4, max.overlaps = Inf
@@ -1394,7 +1404,7 @@ lab <- d[d$year == max(d$year), ]
 
 base <- ggplot(d, aes(year, income, colour = country, group = country))
 base <- base + geom_line(linewidth = 0.9)
-base <- base + geom_text_repel(data = lab, aes(label = country), size = 3,
+base <- base + geom_text_repel(seed = 1, data = lab, aes(label = country), size = 3,
           nudge_x = 1, direction = "y", hjust = 0, segment.alpha = 0.4,
           max.overlaps = Inf)
 base <- base + scale_colour_manual(values = pal)
@@ -1432,7 +1442,7 @@ p_fig_new <- p_fig_new + geom_line(data = d_peers,
     aes(year, income, group = country), colour = "gray70", linewidth = 0.4, alpha = 0.6)
 p_fig_new <- p_fig_new + geom_line(data = d,
     aes(year, income, colour = country, group = country), linewidth = 0.9)
-p_fig_new <- p_fig_new + geom_text_repel(data = lab,
+p_fig_new <- p_fig_new + geom_text_repel(seed = 1, data = lab,
     aes(year, income, label = country, colour = country), size = 3,
     nudge_x = 1, direction = "y", hjust = 0, segment.alpha = 0.4, max.overlaps = Inf,
     show.legend = FALSE)
@@ -1484,12 +1494,14 @@ library(viridis)
 library(ggrepel)
 
 #### 1. Fetch GDP pc PPP, GNI pc PPP, population
-raw_data <- WDI(
-  indicator = c("gdp" = "NY.GDP.PCAP.PP.KD",
-                "gni" = "NY.GNP.PCAP.PP.KD",
-                "pop" = "SP.POP.TOTL"),
-  start = 1990, end = 2023, extra = TRUE
-)
+# raw_data <- WDI(
+#   indicator = c("gdp" = "NY.GDP.PCAP.PP.KD",
+#                 "gni" = "NY.GNP.PCAP.PP.KD",
+#                 "pop" = "SP.POP.TOTL"),
+#   start = 1990, end = 2023, extra = TRUE
+# )
+#### CLAUDE com: 2026-12-17 local copy of the WDI download; API fails on GitHub
+raw_data <- qs2::qs_read("1/data/wdi_gdpgnippp_pop_1990_2023.qs2")
 
 #### WDI's extra = TRUE supplies an `income` column holding the World Bank
 #### income CLASSIFICATION ("Low income", "High income", ...), not an income
@@ -1785,12 +1797,14 @@ library(viridis)
 library(ggrepel)
 
 #### 1. Fetch GDP pc PPP, GNI pc PPP, population
-raw_data <- WDI(
-  indicator = c("gdp" = "NY.GDP.PCAP.PP.KD",
-                "gni" = "NY.GNP.PCAP.PP.KD",
-                "pop" = "SP.POP.TOTL"),
-  start = 1990, end = 2023, extra = TRUE
-)
+# raw_data <- WDI(
+#   indicator = c("gdp" = "NY.GDP.PCAP.PP.KD",
+#                 "gni" = "NY.GNP.PCAP.PP.KD",
+#                 "pop" = "SP.POP.TOTL"),
+#   start = 1990, end = 2023, extra = TRUE
+# )
+#### CLAUDE com: 2026-12-17 local copy of the WDI download; API fails on GitHub
+raw_data <- qs2::qs_read("1/data/wdi_gdpgnippp_pop_1990_2023.qs2")
 
 #### WDI's extra = TRUE supplies an `income` column holding the World Bank
 #### income CLASSIFICATION ("Low income", "High income", ...), not an income

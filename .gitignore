@@ -37,6 +37,9 @@
 /lec_slides/Ran*/
 # 2026 subfolders, delete once files get referenced in qmd files
 # /lec_slides/**/2/    #### CLAUDE com: 2026-12-17 02.qmd now includes 2/ files
+#### CLAUDE com: 2026-12-17 only 2026/2/ is used by 02.qmd; other 2/ stay ignored
+/lec_slides/**/2/
+!/lec_slides/2026/2/
 /lec_slides/2026/03.*
 /lec_slides/2026/DataVisualisation/
 /lec_slides/2026/Da*/GBD*.prn
