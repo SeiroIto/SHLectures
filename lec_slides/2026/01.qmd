@@ -2768,7 +2768,7 @@ tikz_body <- r"(\tikzset{
 
 \node[lbl] (juku) at (7.8,-3.8) {塾授業料};
 \draw[cost] (juku) -- (ik_c);)"
-if (nzchar(Sys.which("lualatex"))) {
+if (nzchar(Sys.which("lualatex")) && Sys.getenv("CI") != "true") {   #### CLAUDE frg: 2026-12-17 CI has lualatex now
   cat(fence, '{.tikz libraries="arrows.meta,calc" width="1250"}\n', sep = "")
   cat(tikz_body, "\n", sep = "")
   cat(fence, "\n", sep = "")
