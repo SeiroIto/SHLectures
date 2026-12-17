@@ -188,7 +188,7 @@ RoyalBlue
 ::::{.columns}
 
 ::: {.column width="60%"}
-![鍵を捜す男](../CommonFiles/ImpactEvaluation/figure/FindKey_small.jpg){.lightbox height=50%}  
+![鍵を捜す男](../CommonFiles/ImpactEvaluation/figure/FindKey_Small.jpg){.lightbox height=50%}  
 :::
 ::: {.column width="30%"}
 :::{style="font-size: 55%;line-height: 1.1;"}
@@ -2747,7 +2747,7 @@ teacher-pupil ratio $\Rightarrow$ exam score
 ::::{.columns}
 
 ::: {.column width=65%}
-![](../CommonFiles/ImpactEvaluation/figure/maimonides-mishna.jpg){width="90%"}
+![](../CommonFiles/ImpactEvaluation/figure/Maimonides-mishna.jpg){width="90%"}
 :::
 
 ::: {.column width=25%}
@@ -3871,12 +3871,12 @@ SCMの考え方: 共変数が似ていれば結果も似ているはず <gray>Id
 
 ::::::::::: {.columns}
 :::: {.column width="50%"}
-![Tobacco tax in California and per capita cigarette sales](../CommonFiles/ImpactEvaluation/figure/abadie_tobacco_main.jpg)
+![Tobacco tax in California and per capita cigarette sales](../CommonFiles/ImpactEvaluation/figure/Abadie_tobacco_main.jpg)
 ::::
 
 :::: {.column width="50%"}
 ::: {.fragment}
-![Tobacco tax in California, placebo studies on all control states, lines show gap = actual - synthetic contro](../CommonFiles/ImpactEvaluation/figure/abadie_tobacco_placebo.jpg)
+![Tobacco tax in California, placebo studies on all control states, lines show gap = actual - synthetic contro](../CommonFiles/ImpactEvaluation/figure/Abadie_tobacco_placebo.jpg)
 :::
 :::: 
 :::::::::::
