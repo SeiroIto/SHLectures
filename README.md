@@ -53,6 +53,7 @@ Lecture slides etc. (2024 are placed [here](README2024.md)).
    * [Midterm answer key](https://seiroito.github.io/SHLectures/lec_slides/2026/exams/MidTermAnswerKey.html)  
 
 * Lecture 12 
+   * [03](https://seiroito.github.io/SHLectures/lec_slides/2026/03.html)  
    * [RP11](https://seiroito.github.io/SHLectures/lec_slides/2026/RP/RP11.html)  
    * [Midterm AI (chatGPT) matches](https://seiroito.github.io/SHLectures/lec_slides/2026/exams/GPTMatch.html)  
    
