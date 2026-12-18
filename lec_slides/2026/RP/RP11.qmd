@@ -1,0 +1,304 @@
+---
+title: "RP11"
+subtitle: |
+  聖心女子大学国際交流学科\
+  2026年秋学期
+author: "アジア経済研究所 伊藤成朗"
+engine: knitr
+execute:
+  echo: false
+  freeze: auto
+format:
+  revealjs:
+    standalone: true
+    embed-resources: true
+    slide-number: true
+    incremental: true
+    width: 1600
+    height: 900
+    preview-links: auto
+    logo: ../../CommonFiles/GrootbergGiraffeHead.jpg
+    footer: <http://seiroito.github.io/SHLectures/lec_slides/2024/RP/RP02.html>
+    css: ../../../assets/style/seiro.css
+    theme: [sky, sky-add.scss]
+    linkcolor: red
+    code-line-numbers: true
+    code-copy: true
+    code-block-border-left: "#31BAE9"
+    toc: true
+    toc-depth: 1
+    template-partials: 
+      - toc-slide.html
+    include-after-body: toc-add.html
+    toc-bg-image: "../../../assets/GrootbergGiraffe3.jpg"
+lightbox: auto
+filters:
+  - ../../../_extensions/tarleb/parse-latex/parse-latex.lua
+  - ../../../_extensions/dialoa/imagify/imagify.lua
+imagify:
+  header-includes: |
+    \usetikzlibrary{calc}
+    \usetikzlibrary{positioning}
+    \usetikzlibrary{math}
+    \usetikzlibrary{decorations.pathmorphing}
+    \usetikzlibrary{shapes}
+    \usetikzlibrary{arrows}
+    \usetikzlibrary{backgrounds}
+    \usetikzlibrary{fit}
+    \usepackage{pgfplots}
+  pdf-engine: lualatex
+include-in-header:
+  - text: |
+      <style>
+       .title {
+        font-size: 2.0em;
+      }
+      </style>
+#### From https://github.com/quarto-dev/quarto-cli/discussions/2951
+#### I am happy with the left-indenting of the section line
+#### Horizontal centering can be challenging (!) in quarto: stupid
+#### https://github.com/quarto-dev/quarto-cli/issues/1231
+#### It turns out an easy solution is :::{style="text-align: center;"}
+  - text: |
+      <style>
+      .center-xy {
+        margin: 0;
+        position: absolute;
+        top: 50%;
+        left: 20%;
+        -ms-transform: translateY(-50%), translateX(-50%);
+        transform: translateY(-50%), translateX(-50%);
+      }
+      .OrangeULine {
+        text-decoration: underline;
+        color: orange;
+      }
+      </style>
+bibliography: ../../../seiro.bib
+resources:
+  - RP11.pdf
+# quarto render RP11.qmd
+---
+
+::::::::: {.columns}
+::: {.column width="30%"}
+![週刊新潮2026年11月16日(木)](11/ShukanShinchoAd_2026Nov16.jpg){width=60%}
+:::
+
+::: {.column width="70%"}
+* 内容は不明ですが、週刊新潮を再評価してよいかも
+    * その下で批判と同じことをやっているのは...
+* 日本の調査報道
+* アメリカの調査報道
+    * Self enrichment [(Guardian)](https://www.theguardian.com/us-news/2026/aug/13/trump-presidency-revenue-wealth) [(YouTube)](https://www.youtube.com/watch?v=Si4v_ICyg64), [nepotism, cronyism](https://muckrack.com/eric-lipton/articles) of Trump Presidency
+    * [Dec 15 NYT podcast](https://podcasts.apple.com/us/podcast/the-toll-of-e-p-a-rollbacks-in-one-texas-town/id1200361736?i=1000807621699) on President's waiver on [ETO (EPA website)](https://www.epa.gov/ethylene-oxide) polluter in Texas, [ETO (CDC website)](https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsDetails.aspx?faqid=733&toxid=133)
+:::
+::::::
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+特に、インドの貧困対策の例では、わずかな収入の差によって支援を受けられるかどうかが変わることが印象に残った。
+:::
+</div>
+
+* 厳格に運用されれば、です
+* インドは腐敗が蔓延っているため、お金を払ってBPLカードをもらう、政治家が集票のためにBPLカードを配る、などが知られていました
+* Adharになってオンライン化したので、腐敗の難度は高まった可能性はあります
+* そうだ(「越境」がある)とRDDができなくなるのでは?
+* "Fuzzy" RDD [@HahnToddKlaaw2001]: 越境ありでも効果推計可能
+    i) 切片(=その他の変数)がforcing variable $z$のcutoffを挟んで連続的に変化
+
+    越境あり: 追加で必要な仮定
+    
+    ii) 対象が裨益を完全に制御(治療確率を1や0にすることが)できないこと&larr;cutoff近傍でtreatmentがforcing variable $z$と統計的に独立
+    i) 治療確率が$z$のcutoffで非連続的に変化
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+今回、中間課題の模範解答などを聞いて、「こういったデータが取りやすいものにはこの統計方法」のような感じで決まっているパターンなどがあるのか気になりました。あまり中間課題に自信がなかったので、期末でもこういった課題がある場合はどのように対策するべきかご教授頂きたいです。
+:::
+</div>
+
+* あります
+    * 研究者は、これが推計できるのはこのデータかな、という知識を持っています
+1. RCT\
+    * 実験データ
+    * 地域、集団、期間への介入で範囲が
+        * 広い& no nocompliers &rarr; ATE
+        * 広い &rarr; ITT
+        * 広い& no defiers &rarr; LATE (IV estimator)
+        * 狭い& imperfect self-selection &rarr; LATE (RDD estimator)
+1. 自然実験\
+    * 大規模な観察データ(行政データ、標本データ)、パネル・データが望ましいが、運がよければ横断面データでもできるかもしれない
+    * 地域、集団、期間への介入で範囲が
+        * 広い &rarr; ATE
+        * 狭い& imperfect self-selection  &rarr; LATE
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+今回、中間課題の模範解答などを聞いて、「こういったデータが取りやすいものにはこの統計方法」のような感じで決まっているパターンなどがあるのか気になりました。あまり中間課題に自信がなかったので、期末でもこういった課題がある場合はどのように対策するべきかご教授頂きたいです。
+:::
+</div>
+
+3. 政策効果\
+    a) グローバルな効果(DID)
+        * パネル・データ
+        * 広い &rarr; ATE
+    a) ローカルな効果(RDD)
+        * 大規模な観察データ(行政データ、標本データ)、パネル・データが望ましいが、運がよければ横断面データでもできるかもしれない
+        * LATE
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+今回、中間課題の模範解答などを聞いて、「こういったデータが取りやすいものにはこの統計方法」のような感じで決まっているパターンなどがあるのか気になりました。あまり中間課題に自信がなかったので、期末でもこういった課題がある場合はどのように対策するべきかご教授頂きたいです。
+:::
+</div>
+
+4.  観察可能な変数による選抜を考慮した効果\
+    a) 治療群1標本への効果(SCM)
+        * 政策までの観察期間が長く、統御群の多いパネル・データ
+        * ATT
+    a) グローバルな効果(PSM)
+        * 大規模な観察データ(行政データ、標本データ)
+             * Propensity score matching: 治療確率が近似した統御群標本と比較
+        * ATE
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+差の差法というものを初めて知った。自分なりに補習を受けたクラスの点数の伸びから、受けていないクラスの伸びを引いて、補習の効果を考える方法だと理解した。たとえば、補習クラスの点数が10点上がり、もう一方が5点上がったなら、補習による効果は5点ほどと考える。ただ、もともとの点数の伸び方が違っていたら、この計算は正しくないかもしれない。そこで二つのクラスの変化を比べるとき、どのようにしてその違いを確かめるのか気になった。
+:::
+</div>
+
+* DIDは第11回が初回ではなく、第9回と第10回の講義で扱いました
+* 事前トレンドが同じ=帰無仮説下の$p$値が
+    * 小さくない &rArr; DID
+    * 小さい &rArr; honest DIDなど
+        * 事前トレンドの違いを効果から差し引く推計方法
+        * 事前トレンドが違うときに推計を止めてしまうことを避けられます
+        * 特定方向の効果のみが公表される(publication bias)のを避けるためです
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+実際の子供を対象にして行うなど、倫理的な問題を除けば、デザイナーベイビーという技術自体は興味深いものだと思った。
+:::
+</div>
+
+* 技術はあります
+    * 受精卵選択
+    * [CRISPR-Cas9](https://en.wikipedia.org/wiki/CRISPR_gene_editing)遺伝子編集
+* 残念ながら、仮に因果関係を確認できても、polygenic diseasesに対するpolygenic scoreの説明力が高くありません
+* 突然変異: 種内の多様性を保ち、種の生存を助けてきました
+* 人間が求める特性
+    * 多様 &rArr; 種の生存可能性不変
+    * 画一的 &rArr; 種の生存可能性&darr;
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+科学技術の発展によって、生まれる前から人間の能力や特徴を選択できる一方で、それが新たな格差や倫理的な問題につながることに興味を持ちました。
+:::
+</div>
+
+* 革新的な新技術は格差に影響を与えます
+* 新技術 &rArr; 生産性&uarr;  &rArr; 所得&uarr;
+    * 採用する人 vs. 採用しない人
+* 緑の革命Green Revolution: 1950's-(Mexico), 1960's-(Philippines), 1970's-(India)\
+    新品種+肥料・除草剤の多投入+適時適水 &rArr; 穀物の反収yield&uarr;
+    * 栽培環境が多様 &rArr; 標準的栽培方法に合わない地域が多い &rArr; 試行錯誤が必要
+    * 採用する人: 試験用に充てる土地を持つ、投入財を購入可能、灌漑アクセスあり、実験意欲あり&larr;大規模土地所有者(learning by doing)+その周辺農民(learning from others)[@FosterRosenzweig1995]
+    * 緑の革命 &rArr; 初等教育収益率&uarr;[@FosterRosenzweig1996] &rArr; 学歴による格差&uarr;
+        * 反収増加率の高い地域ほど学校建設が進んだ
+* AI?
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+今回の授業で印象に残ったのは、データの数字だけを見て政策の効果を判断するのは難しいということです。例えば、35人学級の導入前後でいじめや暴力行為の割合を比較した資料では、導入後に割合が増えている項目もありました。しかし、ほかの要因が影響している可能性もあるため、単純に導入前後の数字を比べるだけでは判断できないと思いました。また、DIDなどの分析方法も、数字を当てはめるだけで正しい結果が出るわけではなく、分析の前提やデータの背景を理解することが大切だと分かりました。普段はグラフや数字を見ると、その結果をそのまま受け取ってしまいがちですが、なぜそのような結果になったのかまで考えることが必要だと感じました。
+:::
+</div>
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+今回の授業を通して、政策の前後で数値を比べるだけでは、効果を判断できないと学んだ。財務省の比較は、割合の増減に着目した点はよいが、その差が統計的に意味を持つかを検定しておらず、他の要因の影響も取り除けていない。特にいじめは認知件数であるため、少人数化で教員の目が届き、把握される件数が増えた可能性もあると考えた。
+:::
+</div>
+
+* 財務省はbefore-after comparisonによって35人学級に便益なし、と議論しました
+    * $p$値計算せず...
+* Before-after comparisonで因果関係を推計できることもありますが、そのときに成り立っていなければならない条件が識別条件です
+    * 前後で他の要因が一定
+    * 前後期間合計7年&larr;この識別条件が成り立つと主張するのは無理
+
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+政策のための貧困の基準や、現金給付地域の境界線の話を聞き、明確な境界線を引かなければならない場合は非常に慎重になる必要があるとわかった。また、以前ニュースで見た、給付金制度によって起こる、対象者とそうでない人の手取りが逆転する問題を思い出した。
+:::
+</div>
+
+* 例: 年収の壁(103万円、130万円、...): 所得税負担、社会保障負担による手取り減少
+    * 正確には壁ではなく谷です
+* 給付付き税額控除refundable tax credit
+    * 逆転や非連続(ジャンプ)をなくす &rArr; 就労インセンティブを維持
+    * 本来は減税が主、給付で補いますが、自治体業務負担が大きいので給付に一本化
+        * 所得や資産の捕捉、税額控除(国税庁)と給付(自治体)の連携などの課題
+        * 給付のみ=税を徴収して補助金を給付&larr;無駄が多い
+    * 所得連動給付「就業者負担軽減支援金」: 食料品消費税減税実質ゼロ化措置として先行導入(決定)
+    * 就労者の給与に課する税額控除+補助金給付なので、非就労者との非連続が発生する&rarr;就労55万円と56万円
+
+----
+
+<div class=big-code>
+::: {.callout-note appearance="minimal"}
+政策のための貧困の基準や、現金給付地域の境界線の話を聞き、明確な境界線を引かなければならない場合は非常に慎重になる必要があるとわかった。また、以前ニュースで見た、給付金制度によって起こる、対象者とそうでない人の手取りが逆転する問題を思い出した。
+:::
+</div>
+
+::::::::: {.columns}
+::: {.column width="15%"}
+![日経新聞2026年12月15日(火)](11/SyotokuRendouShienkin_Nikkei2026Dec15.jpg){width=50%}
+:::
+
+::: {.column width="85%"}
+* 食料品消費税が8%に戻る2029年度に「就業者負担軽減支援金」を導入
+* 残る1%分相当: 2027年度に「就業者負担軽減支援金」を先行導入
+* 逆転や不連続がないように設計&larr;就労促進特例加算
+:::
+
+::: {.column width="15%"}
+![日経社説2026年12月15日(火)](11/Shasetsu_Nikkei2026Dec15.jpg){width=50%}
+:::
+
+::: {.column width="85%"}
+* 外食産業へのクーポン券発行&rarr;人気店に集中、店舗の選抜が進むかも?
+* 小規模農業事業者(消費税納入免除業者)への支援金&larr;消費税分&darr;=収入&darr;
+* しかし、最大の問題はこれらではなく、以下です
+    * 減税財源(10兆円*2年)
+    * 支援金対象者は就業者の3割&rarr;6割に増やした根拠と財源(2兆円*毎年)
+        * 年収2000万+300万円の夫婦家計に9万円/年給付&larr;何のため?
+* 日経新聞も怒っています
+:::
+:::::::::
+
+
+
+
+
+
+
+----

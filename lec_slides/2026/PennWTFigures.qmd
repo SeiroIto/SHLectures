@@ -1,0 +1,209 @@
+---
+title: "HK.rnw figures updated with Penn World Table 11.0"
+subtitle: "Replaces the OECD PDB_LV figures (HK.pdf pp. 10–28) and the capital-share figure (p. 29)"
+author: "Seiro Ito"
+date: 2026-12-18
+engine: knitr
+execute:
+  echo: true
+  warning: false
+  message: false
+  freeze: auto
+knitr:
+  opts_chunk:
+    dev: ragg_png
+    fig.width: 7
+    fig.height: 5
+format:
+  html:
+    embed-resources: true
+    toc: true
+    code-fold: true
+    code-tools: true
+---
+
+## Why this file
+
+* HK.rnw (lines 279–426) drew its figures from the OECD Productivity Database `PDB_LV`
+  (2015 PPP, data to 2021).
+* OECD has archived `PDB_LV`. Its successor `DSD_PDB@DF_PDB` covers OECD members only,
+  so China, India, Indonesia and South Africa are missing.
+* Penn World Table (PWT) 11.0 covers all 8 countries, 1950–2023, in 2021 US$ PPP, and
+  also has the labour share, so one source serves all 5 figures.
+* Source: Feenstra, Inklaar and Timmer, Penn World Table 11.0, released 2025-10-07,
+  <https://www.rug.nl/ggdc/productivity/pwt/pwt-releases/pwt110>,
+  DOI 10.34894/FABVLR, file `pwt110.dta` (CC BY 4.0).
+
+## Definitions
+
+| Figure | PWT variables | Meaning |
+|---|---|---|
+| Labour productivity | `rgdpo / emp` | output-side real GDP (chained PPPs, 2021 US\$) per person engaged |
+| GDP per capita | `rgdpe / pop` | expenditure-side real GDP (chained PPPs, 2021 US\$) per person |
+| Capital share | `1 - labsh` | 1 − share of labour compensation in GDP at current national prices |
+
+* `rgdpo` is the PWT measure for comparing productive capacity; `rgdpe` for comparing
+  living standards (PWT user guide).
+* The capital share differs from the old figure: Piketty, Saez and Zucman (2018, Table A49)
+  divide capital income by national income, while PWT divides by GDP. Levels therefore
+  differ (Japan 1970: 0.28 in the old figure, 1 − 0.508 = 0.49 in PWT).
+* Years that PWT flags as "Assumed constant or interpolated" (`i_labsh2 = 0` in
+  `pwt110_labor_detail.dta`) are left blank, so the lines break there.
+
+```{r setup}
+library(data.table)
+library(ggplot2)
+library(ggrepel)
+path <- "c:/seiro/docs/external/seishin/lec_slides/CommonFiles/"
+outdir <- paste0(path, "HK/figure/updates2026/")
+jfont <- "Meiryo"
+pwt <- as.data.table(haven::read_dta(paste0(path, "HK/pwt110.dta")))
+# Japanese country labels used on the slides
+jname <- c(
+  USA = "アメリカ", DEU = "ドイツ", JPN = "日本", KOR = "韓国",
+  IND = "インド", ZAF = "南アフリカ", IDN = "インドネシア", CHN = "中国",
+  FRA = "フランス", GBR = "イギリス"
+)
+c8 <- c("USA", "DEU", "JPN", "KOR", "IND", "ZAF", "IDN", "CHN")
+c4 <- c("USA", "DEU", "JPN", "KOR")
+d <- pwt[countrycode %in% names(jname) & year >= 1950,
+  .(code = countrycode, year, rgdpo, rgdpe, emp, pop, labsh)]
+d[, LProd := rgdpo / emp]
+d[, GDPpc := rgdpe / pop]
+# labour-share flag from the PWT labour-detail file:
+# i_labsh2 = 0 "Assumed constant or interpolated", 1 observed, 2 mixed-income extrapolation
+ld <- as.data.table(haven::read_dta(paste0(path, "HK/pwt110_labor_detail.dta")))
+ld <- ld[, .(code = countrycode, year, i_labsh2 = as.integer(i_labsh2))]
+d <- merge(d, ld, by = c("code", "year"), all.x = TRUE)
+d[, KShare := 1 - labsh]
+# drop assumed-constant years (e.g. Japan before 1970 repeats the 1970 value)
+d[i_labsh2 == 0, KShare := NA]
+d[, Country := jname[code]]
+# the same event lines as HK.rnw, plus COVID-19
+events <- data.table(
+  year = c(1985, 1991, 1997, 2008, 2013, 2020),
+  label = c("プラザ合意", "バブル崩壊", "アジア通貨危機", "great recession",
+    "\"アベノミクス\"", "COVID-19"),
+  colour = c("blue", "turquoise", "purple", "red", "orange", "grey40")
+)
+```
+
+```{r helpers}
+# theme shared by all figures (same settings as HK.rnw)
+theme_hk <- function(legend = "none") {
+  theme(
+    text = element_text(family = jfont),
+    legend.position = legend,
+    legend.title = element_text(size = 5),
+    legend.text = element_text(size = 6),
+    legend.key.size = unit(.25, "cm"),
+    axis.title = element_text(size = 7),
+    axis.text.x = element_text(size = 5, hjust = 1, vjust = .5, angle = 90),
+    axis.text.y = element_text(size = 6, hjust = 1)
+  )
+}
+# time-series plot on a log scale with event lines and end-of-line country labels
+plot_ts <- function(dt, yvar, ylab, ybreaks) {
+  dt <- dt[year >= 1970]
+  last <- dt[year == max(year)]
+  g <- ggplot(dt, aes(x = year, y = .data[[yvar]], colour = Country, group = Country))
+  g <- g + geom_vline(data = events, aes(xintercept = year),
+    colour = events$colour, linewidth = .25)
+  g <- g + geom_text(data = events, aes(x = year, y = 0, label = label),
+    inherit.aes = FALSE, colour = events$colour, family = jfont,
+    size = 2, angle = 90, hjust = -0.05, vjust = -0.4)
+  g <- g + geom_point(aes(shape = Country), size = 1)
+  g <- g + geom_line()
+  g <- g + geom_text_repel(data = last, aes(label = Country), family = jfont,
+    size = 2, hjust = 0, nudge_x = 1, direction = "y", segment.size = .2,
+    min.segment.length = 0, xlim = c(2024, NA))
+  g <- g + scale_x_continuous(name = "", breaks = 1970:2023, minor_breaks = NULL,
+    limits = c(1970, 2030), expand = c(0, 0))
+  g <- g + scale_y_continuous(name = ylab, trans = "log10", breaks = ybreaks,
+    labels = scales::label_comma())
+  g <- g + scale_shape_manual(values = seq_along(unique(dt$Country)) + 13)
+  g <- g + scale_colour_viridis_d(end = .9)
+  g <- g + coord_cartesian(clip = "off")
+  g + theme_hk()
+}
+# save as pdf (used by HK.rnw) and jpg, same sizes as HK.rnw
+save_fig <- function(g, name, jpg_w) {
+  cairo_pdf(paste0(outdir, name, ".pdf"),
+    width = 14 / 2.54, height = 10 / 2.54, family = jfont)
+  print(g)
+  invisible(dev.off())
+  ggsave(paste0(outdir, name, ".jpg"), g, device = ragg::agg_jpeg,
+    width = jpg_w, height = 8 * 2, units = "cm", dpi = 300)
+}
+```
+
+## Labour productivity (HK.pdf pp. 10–17)
+
+```{r lprod8}
+#| fig-cap: "被雇用者1人あたりGDP(労働生産性), 8か国"
+g1 <- plot_ts(d[code %in% c8], "LProd", "労働生産性(PPP、2021年ドル評価)",
+  c(1, 2, 5, 10, 20, 50, 100, 150) * 1000)
+save_fig(g1, "LabourProductivityPerEmployee", 8 * 2)
+g1
+```
+
+```{r lprod4}
+#| fig-cap: "被雇用者1人あたりGDP(労働生産性): 現在の高所得国のみ"
+g2 <- plot_ts(d[code %in% c4], "LProd", "労働生産性(PPP、2021年ドル評価)",
+  c(1:4, 6, 8, 10, 12, 15) * 10000)
+save_fig(g2, "LabourProductivityPerEmployee2", 8 * 2)
+g2
+```
+
+## GDP per capita (HK.pdf pp. 18–28)
+
+```{r gdppc8}
+#| fig-cap: "1人あたりGDP, 8か国"
+g3 <- plot_ts(d[code %in% c8], "GDPpc", "1人あたりGDP(PPP、2021年ドル評価)",
+  c(.5, 1, 2, 5, 10, 20, 50, 80) * 1000)
+save_fig(g3, "GDPPerCapita", 12 * 2)
+g3
+```
+
+```{r gdppc4}
+#| fig-cap: "1人あたりGDP: 現在の高所得国のみ"
+g4 <- plot_ts(d[code %in% c4], "GDPpc", "1人あたりGDP(PPP、2021年ドル評価)",
+  c(.25, .5, 1:4, 6, 8) * 10000)
+save_fig(g4, "GDPPerCapita2", 12 * 2)
+g4
+```
+
+## Capital share (HK.pdf p. 29)
+
+```{r kshare}
+#| fig-cap: "資本分配率(=1-労働報酬/GDP)"
+k <- d[code %in% c("USA", "JPN", "DEU", "FRA", "GBR")]
+k[, Country := factor(Country, levels = jname[c("USA", "JPN", "DEU", "FRA", "GBR")])]
+g5 <- ggplot(k, aes(x = year, y = KShare, colour = Country, group = Country))
+g5 <- g5 + geom_point(aes(shape = Country), size = .8)
+g5 <- g5 + geom_line()
+g5 <- g5 + scale_x_continuous(name = "", breaks = seq(1950, 2020, 5),
+  minor_breaks = NULL)
+g5 <- g5 + scale_y_continuous(name = "資本分配率")
+g5 <- g5 + scale_shape_manual(values = c(16:18, 0:1))
+g5 <- g5 + scale_colour_viridis_d(end = .9)
+g5 <- g5 + theme_hk(legend = "bottom")
+g5 <- g5 + theme(axis.text.x = element_text(size = 6, angle = 0, hjust = .5),
+  legend.title = element_blank())
+save_fig(g5, "CapitalShare", 12 * 2)
+g5
+```
+
+## Values in the latest year
+
+```{r latest}
+latest <- d[year == 2023 & code %in% c8,
+  .(Country, LProd = round(LProd), GDPpc = round(GDPpc), KShare = round(KShare, 3))]
+latest[order(-LProd)]
+```
+
+## Files written
+
+```{r files}
+data.table(file = list.files(outdir), bytes = file.size(list.files(outdir, full.names = TRUE)))
+```

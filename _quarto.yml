@@ -1,6 +1,7 @@
 project:
   render:
     - "!lec_slides/2026/VibeCodingExample.qmd"
+    - "!lec_slides/2026/PennWTFigures.qmd"
     - "!lec_slides/2026/1/TIMSS_PISA_trends.qmd"
     - "!lec_slides/2026/RP/**/*.qmd"
     - "!lec_slides/2026/RP/**/data/**"
